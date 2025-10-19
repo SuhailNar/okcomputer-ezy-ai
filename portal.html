@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Portal - Ezy AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        :root {
+            --emerald: #10B981;
+            --black: #1F2937;
+            --slate: #64748B;
+            --light-gray: #F8FAFC;
+        }
+        
+        .portal-header {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+        }
+        
+        .metric-card {
+            transition: all 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        
+        .automation-tile {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .automation-tile:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .status-running {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+        
+        .status-paused {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+        
+        .status-error {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        
+        .activity-item {
+            transition: all 0.3s ease;
+        }
+        
+        .activity-item:hover {
+            background: #F8FAFC;
+        }
+        
+        .quick-action {
+            transition: all 0.3s ease;
+        }
+        
+        .quick-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Portal Header -->
+    <header class="portal-header text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold mb-2">Welcome to Your Portal</h1>
+                    <p class="text-emerald-100">Monitor your automations and track performance in real-time</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <div class="text-right">
+                        <div class="text-sm text-emerald-100">Account Status</div>
+                        <div class="font-semibold">Active Pro Plan</div>
+                    </div>
+                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Key Metrics -->
+        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="metric-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Automations Running</p>
+                        <p class="text-3xl font-bold text-gray-900">8</p>
+                        <p class="text-sm text-emerald-600">All systems operational</p>
+                    </div>
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="metric-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Tasks Completed</p>
+                        <p class="text-3xl font-bold text-gray-900">1,247</p>
+                        <p class="text-sm text-emerald-600">+15% this week</p>
+                    </div>
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="metric-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Time Saved</p>
+                        <p class="text-3xl font-bold text-gray-900">42h</p>
+                        <p class="text-sm text-emerald-600">This month</p>
+                    </div>
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="metric-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-sm text-gray-600 mb-1">Success Rate</p>
+                        <p class="text-3xl font-bold text-gray-900">98.5%</p>
+                        <p class="text-sm text-emerald-600">Excellent performance</p>
+                    </div>
+                    <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Dashboard Grid -->
+        <div class="grid lg:grid-cols-3 gap-8">
+            <!-- Automations List -->
+            <div class="lg:col-span-2">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold text-gray-900">Your Automations</h3>
+                            <div class="flex space-x-2">
+                                <button class="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                                    Filter
+                                </button>
+                                <button class="px-3 py-1 text-sm bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-colors">
+                                    Add New
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="p-6 space-y-4">
+                        <!-- Automation Tile 1 -->
+                        <div class="automation-tile bg-gray-50 rounded-lg p-4 border border-gray-200">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">
+                                        📧
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Email Follow-up Sequence</h4>
+                                        <p class="text-sm text-gray-600">Sends automated follow-ups to new leads</p>
+                                    </div>
+                                </div>
+                                <span class="status-badge status-running">Running</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-4 mb-4">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-gray-900">156</div>
+                                    <div class="text-xs text-gray-500">Executed</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-emerald-600">154</div>
+                                    <div class="text-xs text-gray-500">Successful</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-gray-900">12h</div>
+                                    <div class="text-xs text-gray-500">Time Saved</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded">Gmail</span>
+                                    <span class="text-xs bg-green-100 text-green-800 px-2 py-1 rounded">Sheets</span>
+                                </div>
+                                <button class="text-emerald-600 hover:text-emerald-700 text-sm font-medium">
+                                    View Details →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Automation Tile 2 -->
+                        <div class="automation-tile bg-gray-50 rounded-lg p-4 border border-gray-200">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center">
+                                        🎯
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Lead Scoring System</h4>
+                                        <p class="text-sm text-gray-600">Automatically scores and routes new leads</p>
+                                    </div>
+                                </div>
+                                <span class="status-badge status-running">Running</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-4 mb-4">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-gray-900">89</div>
+                                    <div class="text-xs text-gray-500">Executed</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-emerald-600">87</div>
+                                    <div class="text-xs text-gray-500">Successful</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-gray-900">8h</div>
+                                    <div class="text-xs text-gray-500">Time Saved</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs bg-orange-100 text-orange-800 px-2 py-1 rounded">HubSpot</span>
+                                    <span class="text-xs bg-purple-100 text-purple-800 px-2 py-1 rounded">Slack</span>
+                                </div>
+                                <button class="text-emerald-600 hover:text-emerald-700 text-sm font-medium">
+                                    View Details →
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Automation Tile 3 -->
+                        <div class="automation-tile bg-gray-50 rounded-lg p-4 border border-gray-200">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-green-100 text-green-600 rounded-lg flex items-center justify-center">
+                                        📊
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-gray-900">Weekly Report Generator</h4>
+                                        <p class="text-sm text-gray-600">Creates and sends weekly performance reports</p>
+                                    </div>
+                                </div>
+                                <span class="status-badge status-paused">Paused</span>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-4 mb-4">
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-gray-900">12</div>
+                                    <div class="text-xs text-gray-500">Executed</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-emerald-600">12</div>
+                                    <div class="text-xs text-gray-500">Successful</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="text-2xl font-bold text-gray-900">3h</div>
+                                    <div class="text-xs text-gray-500">Time Saved</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <span class="text-xs bg-indigo-100 text-indigo-800 px-2 py-1 rounded">Analytics</span>
+                                    <span class="text-xs bg-pink-100 text-pink-800 px-2 py-1 rounded">Sheets</span>
+                                </div>
+                                <button class="text-emerald-600 hover:text-emerald-700 text-sm font-medium">
+                                    Resume →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="space-y-6">
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Quick Actions</h3>
+                    <div class="space-y-3">
+                        <button class="quick-action w-full text-left p-3 bg-emerald-50 rounded-lg hover:bg-emerald-100 transition-colors">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-emerald-500 text-white rounded flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-900">Create Automation</div>
+                                    <div class="text-xs text-gray-500">Build a new workflow</div>
+                                </div>
+                            </div>
+                        </button>
+                        
+                        <button class="quick-action w-full text-left p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-blue-500 text-white rounded flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-900">Browse Templates</div>
+                                    <div class="text-xs text-gray-500">Use pre-built automations</div>
+                                </div>
+                            </div>
+                        </button>
+                        
+                        <button class="quick-action w-full text-left p-3 bg-purple-50 rounded-lg hover:bg-purple-100 transition-colors">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 bg-purple-500 text-white rounded flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-medium text-gray-900">Manage Settings</div>
+                                    <div class="text-xs text-gray-500">Configure integrations</div>
+                                </div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Recent Activity</h3>
+                    <div class="space-y-3">
+                        <div class="activity-item p-3 rounded-lg">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-emerald-500 rounded-full mt-2"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">Email follow-up sent</p>
+                                    <p class="text-xs text-gray-500">2 minutes ago</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item p-3 rounded-lg">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-blue-500 rounded-full mt-2"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">Lead scored and routed</p>
+                                    <p class="text-xs text-gray-500">5 minutes ago</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item p-3 rounded-lg">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-purple-500 rounded-full mt-2"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">Data synced to spreadsheet</p>
+                                    <p class="text-xs text-gray-500">12 minutes ago</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item p-3 rounded-lg">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-yellow-500 rounded-full mt-2"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">Weekly report generated</p>
+                                    <p class="text-xs text-gray-500">1 hour ago</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item p-3 rounded-lg">
+                            <div class="flex items-start space-x-3">
+                                <div class="w-2 h-2 bg-red-500 rounded-full mt-2"></div>
+                                <div class="flex-1">
+                                    <p class="text-sm text-gray-900">Integration error resolved</p>
+                                    <p class="text-xs text-gray-500">2 hours ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full mt-4 text-emerald-600 hover:text-emerald-700 text-sm font-medium">
+                        View All Activity →
+                    </button>
+                </div>
+
+                <!-- Support -->
+                <div class="bg-gradient-to-br from-emerald-500 to-emerald-600 rounded-xl shadow-sm p-6 text-white">
+                    <h3 class="text-lg font-semibold mb-2">Need Help?</h3>
+                    <p class="text-emerald-100 text-sm mb-4">
+                        Get support from our automation experts and access helpful resources.
+                    </p>
+                    <div class="space-y-2">
+                        <button class="w-full bg-white/20 hover:bg-white/30 text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors">
+                            Contact Support
+                        </button>
+                        <button class="w-full bg-white/20 hover:bg-white/30 text-white py-2 px-4 rounded-lg text-sm font-medium transition-colors">
+                            Browse Help Docs
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize animations when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth();
+            loadPortalData();
+            initAnimations();
+            initClickHandlers();
+        });
+        
+        // Authentication check
+        function checkAuth() {
+            const user = getCurrentUser();
+            if (!user) {
+                window.location.href = 'auth.html';
+                return;
+            }
+            
+            // Update user info in header
+            const welcomeText = document.querySelector('header h1');
+            if (welcomeText) {
+                welcomeText.textContent = `Welcome to Your Portal, ${user.name}`;
+            }
+        }
+        
+        // Load portal data
+        function loadPortalData() {
+            const userData = loadUserData();
+            
+            // Update metrics
+            updateMetrics(userData);
+            
+            // Load automations
+            loadAutomationsTiles(userData.automations);
+        }
+        
+        // Update portal metrics
+        function updateMetrics(userData) {
+            const metrics = {
+                automationsRunning: userData.automations.filter(a => a.status === 'active').length,
+                tasksCompleted: userData.usage.tasksCompleted,
+                timeSaved: userData.usage.timeSaved,
+                successRate: 98.5 // Mock success rate
+            };
+            
+            // Update metric cards
+            const metricCards = document.querySelectorAll('.metric-card');
+            metricCards[0].querySelector('.text-3xl').textContent = metrics.automationsRunning;
+            metricCards[1].querySelector('.text-3xl').textContent = metrics.tasksCompleted.toLocaleString();
+            metricCards[2].querySelector('.text-3xl').textContent = metrics.timeSaved + 'h';
+            metricCards[3].querySelector('.text-3xl').textContent = metrics.successRate + '%';
+        }
+        
+        // Load automation tiles
+        function loadAutomationsTiles(automations) {
+            const container = document.querySelector('.space-y-4');
+            if (!container) return;
+            
+            // Clear existing tiles (except the first 3 demo ones)
+            const existingTiles = container.querySelectorAll('.automation-tile');
+            existingTiles.forEach((tile, index) => {
+                if (index >= 3) tile.remove();
+            });
+            
+            // Add user automations
+            automations.forEach(automation => {
+                const tileElement = createAutomationTile(automation);
+                container.appendChild(tileElement);
+            });
+        }
+        
+        // Create automation tile element
+        function createAutomationTile(automation) {
+            const div = document.createElement('div');
+            div.className = 'automation-tile bg-gray-50 rounded-lg p-4 border border-gray-200';
+            div.innerHTML = `
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center">
+                            🔧
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-gray-900">${automation.name}</h4>
+                            <p class="text-sm text-gray-600">${automation.description || 'Custom automation'}</p>
+                        </div>
+                    </div>
+                    <span class="status-badge status-${automation.status}">${automation.status === 'active' ? 'Running' : 'Paused'}</span>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4 mb-4">
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-gray-900">${automation.executions || 0}</div>
+                        <div class="text-xs text-gray-500">Executed</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-emerald-600">${automation.successRate || 0}</div>
+                        <div class="text-xs text-gray-500">Successful</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-2xl font-bold text-gray-900">${Math.floor(Math.random() * 20) + 1}h</div>
+                        <div class="text-xs text-gray-500">Time Saved</div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-xs bg-gray-100 text-gray-800 px-2 py-1 rounded">Custom</span>
+                    </div>
+                    <button class="text-emerald-600 hover:text-emerald-700 text-sm font-medium" onclick="viewAutomation('${automation.id}')">
+                        View Details →
+                    </button>
+                </div>
+            `;
+            return div;
+        }
+        
+        // Authentication and data functions
+        function getCurrentUser() {
+            const userStr = localStorage.getItem('ezyai_user');
+            return userStr ? JSON.parse(userStr) : null;
+        }
+        
+        function loadUserData() {
+            const user = getCurrentUser();
+            if (!user) return getDefaultUserData();
+            
+            const userDataKey = `ezyai_data_${user.id}`;
+            const data = localStorage.getItem(userDataKey);
+            return data ? JSON.parse(data) : getDefaultUserData();
+        }
+        
+        function getDefaultUserData() {
+            return {
+                automations: [
+                    {
+                        id: 'auto_1',
+                        name: 'Email Follow-up Sequence',
+                        description: 'Sends automated follow-ups to new leads',
+                        status: 'active',
+                        executions: 156,
+                        successRate: 154
+                    }
+                ],
+                templates: [],
+                integrations: [],
+                usage: {
+                    tasksCompleted: 1247,
+                    timeSaved: 42,
+                    workflowsActive: 1
+                },
+                settings: {
+                    notifications: true,
+                    theme: 'light'
+                }
+            };
+        }
+        
+        function saveUserData(data) {
+            const user = getCurrentUser();
+            if (user) {
+                const userDataKey = `ezyai_data_${user.id}`;
+                localStorage.setItem(userDataKey, JSON.stringify(data));
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('ezyai_user');
+            localStorage.removeItem('ezyai_automations');
+            localStorage.removeItem('ezyai_templates');
+            window.location.href = 'auth.html';
+        }
+        
+        // View automation details
+        function viewAutomation(automationId) {
+            const userData = loadUserData();
+            const automation = userData.automations.find(a => a.id === automationId);
+            if (automation) {
+                showAutomationDetails(automation);
+            }
+        }
+
+        // Initialize entrance animations
+        function initAnimations() {
+            // Animate metric cards
+            anime({
+                targets: '.metric-card',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100),
+                duration: 600,
+                easing: 'easeOutQuad'
+            });
+
+            // Animate automation tiles
+            anime({
+                targets: '.automation-tile',
+                translateX: [-20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100, {start: 300}),
+                duration: 500,
+                easing: 'easeOutQuad'
+            });
+
+            // Animate quick actions
+            anime({
+                targets: '.quick-action',
+                scale: [0.95, 1],
+                opacity: [0, 1],
+                delay: anime.stagger(50, {start: 600}),
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+
+            // Animate activity items
+            anime({
+                targets: '.activity-item',
+                translateX: [20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(50, {start: 800}),
+                duration: 400,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        // Initialize click handlers
+        function initClickHandlers() {
+            document.addEventListener('click', function(e) {
+                // Handle automation tile clicks
+                if (e.target.closest('.automation-tile')) {
+                    const tile = e.target.closest('.automation-tile');
+                    const title = tile.querySelector('h4').textContent;
+                    showAutomationDetails(title);
+                }
+
+                // Handle quick action clicks
+                if (e.target.closest('.quick-action')) {
+                    const action = e.target.closest('.quick-action');
+                    const title = action.querySelector('.font-medium').textContent;
+                    handleQuickAction(title);
+                }
+
+                // Handle view details buttons
+                if (e.target.textContent.includes('View Details') || e.target.textContent.includes('Resume')) {
+                    e.preventDefault();
+                    const tile = e.target.closest('.automation-tile');
+                    const title = tile.querySelector('h4').textContent;
+                    showAutomationDetails(title);
+                }
+            });
+        }
+
+        // Show automation details modal
+        function showAutomationDetails(title) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-8 max-w-2xl mx-4 transform scale-0 max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900">${title}</h3>
+                        <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="text-sm text-gray-600 mb-1">Total Executions</div>
+                                <div class="text-2xl font-bold text-gray-900">156</div>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <div class="text-sm text-gray-600 mb-1">Success Rate</div>
+                                <div class="text-2xl font-bold text-emerald-600">98.7%</div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-3">Recent Executions</h4>
+                            <div class="space-y-2">
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                                        <span class="text-sm text-gray-900">Executed successfully</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500">2 min ago</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                                        <span class="text-sm text-gray-900">Executed successfully</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500">15 min ago</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-2 h-2 bg-emerald-500 rounded-full"></div>
+                                        <span class="text-sm text-gray-900">Executed successfully</span>
+                                    </div>
+                                    <span class="text-xs text-gray-500">1 hour ago</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button class="flex-1 bg-emerald-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-emerald-600 transition-colors">
+                                Edit Automation
+                            </button>
+                            <button class="flex-1 bg-gray-200 text-gray-700 py-3 px-6 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                                Pause Automation
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            anime({
+                targets: modal.querySelector('div'),
+                scale: [0, 1],
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutBack'
+            });
+            
+            window.currentModal = modal;
+        }
+
+        // Handle quick actions
+        function handleQuickAction(action) {
+            let message = '';
+            
+            switch(action) {
+                case 'Create Automation':
+                    message = 'The automation builder will open in the full version. You can create custom workflows with drag-and-drop simplicity.';
+                    break;
+                case 'Browse Templates':
+                    message = 'Access 100+ pre-built automation templates for common business processes. Filter by industry, use case, or integration.';
+                    break;
+                case 'Manage Settings':
+                    message = 'Configure your integrations, notification preferences, and account settings in the full version.';
+                    break;
+            }
+            
+            showModal(action, message);
+        }
+
+        // Close modal function
+        function closeModal() {
+            if (window.currentModal) {
+                anime({
+                    targets: window.currentModal.querySelector('div'),
+                    scale: 0,
+                    opacity: 0,
+                    duration: 200,
+                    easing: 'easeInBack',
+                    complete: () => {
+                        window.currentModal.remove();
+                        window.currentModal = null;
+                    }
+                });
+            }
+        }
+
+        // Add hover effects for interactive elements
+        document.addEventListener('mouseover', function(e) {
+            if (e.target.closest('.automation-tile')) {
+                const tile = e.target.closest('.automation-tile');
+                anime({
+                    targets: tile,
+                    scale: 1.02,
+                    boxShadow: '0 8px 24px rgba(0,0,0,0.1)',
+                    duration: 200,
+                    easing: 'easeOutQuad'
+                });
+            }
+        });
+
+        document.addEventListener('mouseout', function(e) {
+            if (e.target.closest('.automation-tile')) {
+                const tile = e.target.closest('.automation-tile');
+                anime({
+                    targets: tile,
+                    scale: 1,
+                    boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+                    duration: 200,
+                    easing: 'easeOutQuad'
+                });
+            }
+        });
+
+        // Add loading states for buttons
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON' && !e.target.classList.contains('no-loading')) {
+                const button = e.target;
+                const originalText = button.textContent;
+                
+                // Don't show loading for modal buttons
+                if (button.textContent.includes('Got it') || button.textContent.includes('Close')) {
+                    return;
+                }
+                
+                button.textContent = 'Loading...';
+                button.disabled = true;
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.disabled = false;
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>

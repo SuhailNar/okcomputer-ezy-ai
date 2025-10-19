@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Analytics - Ezy AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        :root {
+            --emerald: #10B981;
+            --black: #1F2937;
+            --slate: #64748B;
+            --light-gray: #F8FAFC;
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+        }
+        
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--emerald);
+        }
+        
+        .nav-item.active {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--emerald);
+            border-right: 3px solid var(--emerald);
+        }
+        
+        .metric-card {
+            transition: all 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        
+        .chart-container {
+            height: 400px;
+        }
+        
+        .chart-container-small {
+            height: 250px;
+        }
+        
+        .analytics-card {
+            transition: all 0.3s ease;
+        }
+        
+        .analytics-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .metric-trend {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .trend-up {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+        
+        .trend-down {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        
+        .trend-neutral {
+            background: #F3F4F6;
+            color: #6B7280;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="sidebar w-64 text-white">
+            <div class="p-6">
+                <div class="text-2xl font-bold text-emerald-500 mb-8">Ezy AI</div>
+                <nav class="space-y-2">
+                    <a href="dashboard.html" class="nav-item flex items-center px-4 py-3 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h2a2 2 0 012 2v0a2 2 0 01-2 2H10a2 2 0 01-2-2v0z"></path>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="analytics.html" class="nav-item active flex items-center px-4 py-3 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        Analytics
+                    </a>
+                    <a href="workflows.html" class="nav-item flex items-center px-4 py-3 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        Workflows
+                    </a>
+                    <a href="billing.html" class="nav-item flex items-center px-4 py-3 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                        </svg>
+                        Billing
+                    </a>
+                    <a href="team.html" class="nav-item flex items-center px-4 py-3 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        Team
+                    </a>
+                    <a href="settings.html" class="nav-item flex items-center px-4 py-3 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        Settings
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="absolute bottom-6 left-6 right-6">
+                <div class="bg-emerald-500 text-white p-4 rounded-lg">
+                    <div class="text-sm font-semibold mb-1">Upgrade to Pro</div>
+                    <div class="text-xs opacity-90 mb-2">Get unlimited workflows and advanced features</div>
+                    <button class="w-full bg-white text-emerald-600 py-2 px-3 rounded text-sm font-semibold hover:bg-gray-100 transition-colors">
+                        Upgrade Now
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Advanced Analytics</h1>
+                        <p class="text-gray-600">Deep insights into your automation performance and ROI</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <select class="border border-gray-300 rounded-lg px-4 py-2 text-sm">
+                            <option>Last 30 days</option>
+                            <option>Last 90 days</option>
+                            <option>Last 6 months</option>
+                            <option>Last year</option>
+                            <option>Custom range</option>
+                        </select>
+                        <button class="bg-emerald-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-emerald-600 transition-colors">
+                            Export Report
+                        </button>
+                        <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center text-white font-semibold">
+                            AU
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Analytics Content -->
+            <div class="p-6">
+                <!-- Key Metrics Row -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="metric-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-sm text-gray-600">Total Revenue</div>
+                            <div class="metric-trend trend-up">
+                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17l9.2-9.2M17 17V7H7"></path>
+                                </svg>
+                                +12.5%
+                            </div>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900 mb-2">$45,230</div>
+                        <div class="text-sm text-gray-500">vs last month</div>
+                    </div>
+                    
+                    <div class="metric-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-sm text-gray-600">Active Subscriptions</div>
+                            <div class="metric-trend trend-up">
+                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17l9.2-9.2M17 17V7H7"></path>
+                                </svg>
+                                +8.2%
+                            </div>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900 mb-2">1,247</div>
+                        <div class="text-sm text-gray-500">across all plans</div>
+                    </div>
+                    
+                    <div class="metric-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-sm text-gray-600">Churn Rate</div>
+                            <div class="metric-trend trend-down">
+                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 7l-9.2 9.2M7 7v10h10"></path>
+                                </svg>
+                                -2.1%
+                            </div>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900 mb-2">3.8%</div>
+                        <div class="text-sm text-gray-500">monthly churn</div>
+                    </div>
+                    
+                    <div class="metric-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="text-sm text-gray-600">Customer LTV</div>
+                            <div class="metric-trend trend-up">
+                                <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 17l9.2-9.2M17 17V7H7"></path>
+                                </svg>
+                                +15.3%
+                            </div>
+                        </div>
+                        <div class="text-3xl font-bold text-gray-900 mb-2">$2,847</div>
+                        <div class="text-sm text-gray-500">average LTV</div>
+                    </div>
+                </div>
+                
+                <!-- Main Charts Row -->
+                <div class="grid lg:grid-cols-2 gap-8 mb-8">
+                    <!-- Revenue Trends -->
+                    <div class="analytics-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-lg font-semibold text-gray-900">Revenue Trends</h3>
+                            <div class="flex space-x-2">
+                                <button class="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                                    MRR
+                                </button>
+                                <button class="px-3 py-1 text-sm bg-emerald-500 text-white rounded-lg">
+                                    ARR
+                                </button>
+                            </div>
+                        </div>
+                        <div id="revenueChart" class="chart-container"></div>
+                    </div>
+                    
+                    <!-- Customer Acquisition -->
+                    <div class="analytics-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-lg font-semibold text-gray-900">Customer Acquisition</h3>
+                            <button class="text-emerald-600 hover:text-emerald-700 text-sm font-medium">
+                                View Details →
+                            </button>
+                        </div>
+                        <div id="acquisitionChart" class="chart-container"></div>
+                    </div>
+                </div>
+                
+                <!-- Secondary Charts Row -->
+                <div class="grid lg:grid-cols-3 gap-8 mb-8">
+                    <!-- Plan Distribution -->
+                    <div class="analytics-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-6">Plan Distribution</h3>
+                        <div id="planChart" class="chart-container-small"></div>
+                    </div>
+                    
+                    <!-- Geographic Distribution -->
+                    <div class="analytics-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-6">Geographic Distribution</h3>
+                        <div id="geoChart" class="chart-container-small"></div>
+                    </div>
+                    
+                    <!-- Usage Metrics -->
+                    <div class="analytics-card bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-6">Usage Metrics</h3>
+                        <div id="usageChart" class="chart-container-small"></div>
+                    </div>
+                </div>
+                
+                <!-- Detailed Analytics Table -->
+                <div class="analytics-card bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold text-gray-900">Top Performing Workflows</h3>
+                            <div class="flex space-x-2">
+                                <button class="px-3 py-1 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                                    Filter
+                                </button>
+                                <button class="px-3 py-1 text-sm bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-colors">
+                                    Export CSV
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Workflow</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Executions</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Success Rate</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Avg Duration</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Last Run</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mr-3">
+                                                📧
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">Client Onboarding</div>
+                                                <div class="text-sm text-gray-500">Marketing automation</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1,247</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                                                <div class="bg-emerald-500 h-2 rounded-full" style="width: 98%"></div>
+                                            </div>
+                                            <span class="text-sm text-gray-900">98.5%</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">2.3s</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2 minutes ago</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            Active
+                                        </span>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mr-3">
+                                                🎯
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">Lead Qualification</div>
+                                                <div class="text-sm text-gray-500">Sales automation</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">892</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                                                <div class="bg-emerald-500 h-2 rounded-full" style="width: 96%"></div>
+                                            </div>
+                                            <span class="text-sm text-gray-900">96.2%</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1.8s</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5 minutes ago</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            Active
+                                        </span>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mr-3">
+                                                📊
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">Weekly Reports</div>
+                                                <div class="text-sm text-gray-500">Reporting automation</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">156</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                                                <div class="bg-emerald-500 h-2 rounded-full" style="width: 100%"></div>
+                                            </div>
+                                            <span class="text-sm text-gray-900">100%</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">4.1s</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1 hour ago</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                                            Scheduled
+                                        </span>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-red-100 text-red-600 rounded-lg flex items-center justify-center mr-3">
+                                                🛒
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">E-commerce Orders</div>
+                                                <div class="text-sm text-gray-500">E-commerce automation</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">634</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                                                <div class="bg-emerald-500 h-2 rounded-full" style="width: 94%"></div>
+                                            </div>
+                                            <span class="text-sm text-gray-900">94.7%</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">3.7s</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3 minutes ago</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            Active
+                                        </span>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-yellow-100 text-yellow-600 rounded-lg flex items-center justify-center mr-3">
+                                                📅
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">Meeting Scheduler</div>
+                                                <div class="text-sm text-gray-500">Calendar automation</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">423</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-16 bg-gray-200 rounded-full h-2 mr-2">
+                                                <div class="bg-emerald-500 h-2 rounded-full" style="width: 97%"></div>
+                                            </div>
+                                            <span class="text-sm text-gray-900">97.1%</span>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">1.2s</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1 minute ago</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                                            Active
+                                        </span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize analytics dashboard
+        document.addEventListener('DOMContentLoaded', function() {
+            initRevenueChart();
+            initAcquisitionChart();
+            initPlanChart();
+            initGeoChart();
+            initUsageChart();
+            initAnimations();
+        });
+
+        // Revenue Trends Chart
+        function initRevenueChart() {
+            const chart = echarts.init(document.getElementById('revenueChart'));
+            
+            const option = {
+                tooltip: {
+                    trigger: 'axis',
+                    axisPointer: {
+                        type: 'cross'
+                    }
+                },
+                legend: {
+                    data: ['MRR', 'ARR', 'New Revenue']
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+                },
+                yAxis: {
+                    type: 'value',
+                    axisLabel: {
+                        formatter: '${value}K'
+                    }
+                },
+                series: [
+                    {
+                        name: 'MRR',
+                        type: 'line',
+                        data: [12, 15, 18, 22, 28, 35, 42, 48, 55, 62, 68, 75],
+                        itemStyle: { color: '#10B981' },
+                        smooth: true,
+                        areaStyle: { opacity: 0.1 }
+                    },
+                    {
+                        name: 'ARR',
+                        type: 'line',
+                        data: [144, 180, 216, 264, 336, 420, 504, 576, 660, 744, 816, 900],
+                        itemStyle: { color: '#3B82F6' },
+                        smooth: true,
+                        areaStyle: { opacity: 0.1 }
+                    },
+                    {
+                        name: 'New Revenue',
+                        type: 'bar',
+                        data: [3, 3, 4, 4, 6, 7, 7, 6, 7, 7, 6, 7],
+                        itemStyle: { color: '#8B5CF6' },
+                        barWidth: '60%'
+                    }
+                ]
+            };
+            
+            chart.setOption(option);
+            
+            window.addEventListener('resize', () => {
+                chart.resize();
+            });
+        }
+
+        // Customer Acquisition Chart
+        function initAcquisitionChart() {
+            const chart = echarts.init(document.getElementById('acquisitionChart'));
+            
+            const option = {
+                tooltip: {
+                    trigger: 'axis'
+                },
+                legend: {
+                    data: ['New Customers', 'Churned', 'Net Growth']
+                },
+                grid: {
+                    left: '3%',
+                    right: '4%',
+                    bottom: '3%',
+                    containLabel: true
+                },
+                xAxis: {
+                    type: 'category',
+                    data: ['Week 1', 'Week 2', 'Week 3', 'Week 4', 'Week 5', 'Week 6', 'Week 7', 'Week 8']
+                },
+                yAxis: {
+                    type: 'value'
+                },
+                series: [
+                    {
+                        name: 'New Customers',
+                        type: 'bar',
+                        data: [45, 52, 38, 61, 48, 55, 42, 58],
+                        itemStyle: { color: '#10B981' }
+                    },
+                    {
+                        name: 'Churned',
+                        type: 'bar',
+                        data: [8, 12, 6, 15, 9, 11, 7, 13],
+                        itemStyle: { color: '#EF4444' }
+                    },
+                    {
+                        name: 'Net Growth',
+                        type: 'line',
+                        data: [37, 40, 32, 46, 39, 44, 35, 45],
+                        itemStyle: { color: '#3B82F6' },
+                        smooth: true
+                    }
+                ]
+            };
+            
+            chart.setOption(option);
+            
+            window.addEventListener('resize', () => {
+                chart.resize();
+            });
+        }
+
+        // Plan Distribution Chart
+        function initPlanChart() {
+            const chart = echarts.init(document.getElementById('planChart'));
+            
+            const option = {
+                tooltip: {
+                    trigger: 'item',
+                    formatter: '{a} <br/>{b}: {c} ({d}%)'
+                },
+                legend: {
+                    orient: 'vertical',
+                    left: 'left'
+                },
+                series: [
+                    {
+                        name: 'Plan Distribution',
+                        type: 'pie',
+                        radius: '50%',
+                        data: [
+                            { value: 45, name: 'Agency Starter', itemStyle: { color: '#10B981' } },
+                            { value: 35, name: 'Agency Pro', itemStyle: { color: '#3B82F6' } },
+                            { value: 20, name: 'Enterprise', itemStyle: { color: '#8B5CF6' } }
+                        ],
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 10,
+                                shadowOffsetX: 0,
+                                shadowColor: 'rgba(0, 0, 0, 0.5)'
+                            }
+                        }
+                    }
+                ]
+            };
+            
+            chart.setOption(option);
+            
+            window.addEventListener('resize', () => {
+                chart.resize();
+            });
+        }
+
+        // Geographic Distribution Chart
+        function initGeoChart() {
+            const chart = echarts.init(document.getElementById('geoChart'));
+            
+            const option = {
+                tooltip: {
+                    trigger: 'item'
+                },
+                series: [
+                    {
+                        name: 'Customers by Region',
+                        type: 'pie',
+                        radius: ['40%', '70%'],
+                        data: [
+                            { value: 40, name: 'North America', itemStyle: { color: '#10B981' } },
+                            { value: 25, name: 'Europe', itemStyle: { color: '#3B82F6' } },
+                            { value: 20, name: 'Asia Pacific', itemStyle: { color: '#8B5CF6' } },
+                            { value: 10, name: 'Latin America', itemStyle: { color: '#F59E0B' } },
+                            { value: 5, name: 'Other', itemStyle: { color: '#6B7280' } }
+                        ],
+                        emphasis: {
+                            itemStyle: {
+                                shadowBlur: 10,
+                                shadowOffsetX: 0,
+                                shadowColor: 'rgba(0, 0, 0, 0.5)'
+                            }
+                        }
+                    }
+                ]
+            };
+            
+            chart.setOption(option);
+            
+            window.addEventListener('resize', () => {
+                chart.resize();
+            });
+        }
+
+        // Usage Metrics Chart
+        function initUsageChart() {
+            const chart = echarts.init(document.getElementById('usageChart'));
+            
+            const option = {
+                tooltip: {
+                    trigger: 'axis'
+                },
+                radar: {
+                    indicator: [
+                        { name: 'Workflows', max: 100 },
+                        { name: 'Executions', max: 100 },
+                        { name: 'Storage', max: 100 },
+                        { name: 'Integrations', max: 100 },
+                        { name: 'Team Members', max: 100 }
+                    ]
+                },
+                series: [
+                    {
+                        name: 'Usage vs Limits',
+                        type: 'radar',
+                        data: [
+                            {
+                                value: [85, 92, 67, 78, 45],
+                                name: 'Current Usage',
+                                itemStyle: { color: '#10B981' },
+                                areaStyle: { opacity: 0.3 }
+                            },
+                            {
+                                value: [100, 100, 100, 100, 100],
+                                name: 'Plan Limits',
+                                itemStyle: { color: '#E5E7EB' },
+                                areaStyle: { opacity: 0.1 }
+                            }
+                        ]
+                    }
+                ]
+            };
+            
+            chart.setOption(option);
+            
+            window.addEventListener('resize', () => {
+                chart.resize();
+            });
+        }
+
+        // Initialize animations
+        function initAnimations() {
+            // Animate metric cards
+            anime({
+                targets: '.metric-card',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100),
+                duration: 600,
+                easing: 'easeOutQuad'
+            });
+
+            // Animate analytics cards
+            anime({
+                targets: '.analytics-card',
+                scale: [0.95, 1],
+                opacity: [0, 1],
+                delay: anime.stagger(150, {start: 300}),
+                duration: 500,
+                easing: 'easeOutQuad'
+            });
+
+            // Animate table rows
+            anime({
+                targets: 'tbody tr',
+                translateX: [-20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(50, {start: 800}),
+                duration: 400,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        // Export functionality
+        function exportReport() {
+            // Simulate report export
+            const reportData = {
+                revenue: '$45,230',
+                customers: 1247,
+                churnRate: '3.8%',
+                topWorkflows: ['Client Onboarding', 'Lead Qualification', 'Weekly Reports'],
+                generatedAt: new Date().toISOString()
+            };
+
+            const blob = new Blob([JSON.stringify(reportData, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'analytics-report.json';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Add export functionality to button
+        document.querySelector('button:contains("Export Report")').addEventListener('click', exportReport);
+    </script>
+</body>
+</html>

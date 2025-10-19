@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automation Templates - Ezy AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        :root {
+            --emerald: #10B981;
+            --black: #1F2937;
+            --slate: #64748B;
+            --light-gray: #F8FAFC;
+        }
+        
+        .template-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .template-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        
+        .category-filter {
+            transition: all 0.3s ease;
+        }
+        
+        .category-filter.active {
+            background: var(--emerald);
+            color: white;
+        }
+        
+        .search-box {
+            transition: all 0.3s ease;
+        }
+        
+        .search-box:focus {
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        
+        .integration-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.5rem;
+            border-radius: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .difficulty-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.5rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .difficulty-easy {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+        
+        .difficulty-medium {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+        
+        .difficulty-hard {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        
+        .template-preview {
+            background: linear-gradient(135deg, #F8FAFC 0%, #E2E8F0 100%);
+            border: 2px dashed #CBD5E1;
+            transition: all 0.3s ease;
+        }
+        
+        .template-preview:hover {
+            border-color: var(--emerald);
+            background: linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <!-- Navigation -->
+    <nav class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="index.html" class="text-2xl font-bold text-emerald-600">Ezy AI</a>
+                    <div class="hidden md:flex items-center ml-8 space-x-6">
+                        <a href="index.html" class="text-gray-700 hover:text-emerald-600 transition-colors">Home</a>
+                        <a href="dashboard.html" class="text-gray-700 hover:text-emerald-600 transition-colors">Dashboard</a>
+                        <a href="portal.html" class="text-gray-700 hover:text-emerald-600 transition-colors">Portal</a>
+                        <span class="text-emerald-600 font-medium">Templates</span>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="bg-emerald-500 text-white px-6 py-2 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <section class="bg-white py-16 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold text-gray-900 mb-4">Automation Templates</h1>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
+                    Jump-start your automation journey with our library of 100+ pre-built templates. 
+                    Customize and deploy in minutes, not hours.
+                </p>
+                
+                <!-- Search and Filter -->
+                <div class="max-w-4xl mx-auto">
+                    <div class="flex flex-col md:flex-row gap-4 items-center justify-center mb-8">
+                        <div class="relative flex-1 max-w-md">
+                            <input type="text" 
+                                   placeholder="Search templates..." 
+                                   class="search-box w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none"
+                                   id="searchInput">
+                            <svg class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        <select class="px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:border-emerald-500">
+                            <option>All Categories</option>
+                            <option>Marketing</option>
+                            <option>Sales</option>
+                            <option>Customer Support</option>
+                            <option>Finance</option>
+                            <option>HR</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Category Filters -->
+                    <div class="flex flex-wrap justify-center gap-2">
+                        <button class="category-filter active px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 text-gray-700" data-category="all">
+                            All Templates
+                        </button>
+                        <button class="category-filter px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 text-gray-700" data-category="marketing">
+                            Marketing
+                        </button>
+                        <button class="category-filter px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 text-gray-700" data-category="sales">
+                            Sales
+                        </button>
+                        <button class="category-filter px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 text-gray-700" data-category="support">
+                            Customer Support
+                        </button>
+                        <button class="category-filter px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 text-gray-700" data-category="finance">
+                            Finance
+                        </button>
+                        <button class="category-filter px-4 py-2 rounded-lg text-sm font-medium bg-gray-100 text-gray-700" data-category="hr">
+                            HR
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Grid -->
+    <section class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="templatesGrid">
+                
+                <!-- Marketing Templates -->
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="marketing">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">📧</div>
+                        <div class="text-sm text-gray-600">Email Automation</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Welcome Email Series</h3>
+                            <span class="difficulty-badge difficulty-easy">Easy</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Automatically send a series of welcome emails to new subscribers with personalized content and calls-to-action.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-blue-100 text-blue-800">Gmail</span>
+                            <span class="integration-badge bg-green-100 text-green-800">Mailchimp</span>
+                            <span class="integration-badge bg-purple-100 text-purple-800">HubSpot</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>5 steps</span>
+                            <span>⏱️ 15 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="marketing">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">📊</div>
+                        <div class="text-sm text-gray-600">Analytics Automation</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Weekly Report Generator</h3>
+                            <span class="difficulty-badge difficulty-medium">Medium</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Generate comprehensive weekly marketing reports by pulling data from multiple sources and creating visualizations.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-indigo-100 text-indigo-800">Google Analytics</span>
+                            <span class="integration-badge bg-pink-100 text-pink-800">Sheets</span>
+                            <span class="integration-badge bg-yellow-100 text-yellow-800">Data Studio</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>8 steps</span>
+                            <span>⏱️ 30 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="marketing">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">🔄</div>
+                        <div class="text-sm text-gray-600">Social Media</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Social Media Scheduler</h3>
+                            <span class="difficulty-badge difficulty-medium">Medium</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Schedule and publish content across multiple social media platforms with automatic optimization for each channel.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-blue-100 text-blue-800">Facebook</span>
+                            <span class="integration-badge bg-sky-100 text-sky-800">Twitter</span>
+                            <span class="integration-badge bg-pink-100 text-pink-800">Instagram</span>
+                            <span class="integration-badge bg-red-100 text-red-800">YouTube</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>6 steps</span>
+                            <span>⏱️ 25 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <!-- Sales Templates -->
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="sales">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">🎯</div>
+                        <div class="text-sm text-gray-600">Lead Management</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Lead Qualification System</h3>
+                            <span class="difficulty-badge difficulty-medium">Medium</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Automatically score and route leads based on engagement, demographics, and behavior to the right sales reps.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-orange-100 text-orange-800">HubSpot</span>
+                            <span class="integration-badge bg-red-100 text-red-800">Slack</span>
+                            <span class="integration-badge bg-yellow-100 text-yellow-800">Sheets</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>7 steps</span>
+                            <span>⏱️ 35 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="sales">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">📞</div>
+                        <div class="text-sm text-gray-600">Meeting Scheduler</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Smart Meeting Scheduler</h3>
+                            <span class="difficulty-badge difficulty-easy">Easy</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Automatically schedule meetings based on availability, send reminders, and create follow-up tasks for all participants.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-red-100 text-red-800">Calendar</span>
+                            <span class="integration-badge bg-blue-100 text-blue-800">Gmail</span>
+                            <span class="integration-badge bg-purple-100 text-purple-800">Zoom</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>5 steps</span>
+                            <span>⏱️ 20 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="sales">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">💰</div>
+                        <div class="text-sm text-gray-600">Quote to Cash</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Quote Approval Workflow</h3>
+                            <span class="difficulty-badge difficulty-hard">Hard</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Streamline the quote approval process with automated routing, notifications, and approval tracking.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-green-100 text-green-800">Salesforce</span>
+                            <span class="integration-badge bg-blue-100 text-blue-800">DocuSign</span>
+                            <span class="integration-badge bg-purple-100 text-purple-800">Slack</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>12 steps</span>
+                            <span>⏱️ 45 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <!-- Customer Support Templates -->
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="support">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">🎫</div>
+                        <div class="text-sm text-gray-600">Ticket Management</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Support Ticket Routing</h3>
+                            <span class="difficulty-badge difficulty-medium">Medium</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Automatically route support tickets to the right team members based on priority, category, and availability.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-teal-100 text-teal-800">Zendesk</span>
+                            <span class="integration-badge bg-purple-100 text-purple-800">Slack</span>
+                            <span class="integration-badge bg-orange-100 text-orange-800">HubSpot</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>8 steps</span>
+                            <span>⏱️ 30 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="support">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">📊</div>
+                        <div class="text-sm text-gray-600">Feedback Collection</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Customer Feedback Survey</h3>
+                            <span class="difficulty-badge difficulty-easy">Easy</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Automatically send customer satisfaction surveys after support interactions and compile results.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-blue-100 text-blue-800">Typeform</span>
+                            <span class="integration-badge bg-green-100 text-green-800">Sheets</span>
+                            <span class="integration-badge bg-blue-100 text-blue-800">Gmail</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>4 steps</span>
+                            <span>⏱️ 15 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="support">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">🤖</div>
+                        <div class="text-sm text-gray-600">AI Response</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">AI-Powered Response Suggestions</h3>
+                            <span class="difficulty-badge difficulty-hard">Hard</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Use AI to analyze incoming support requests and suggest relevant responses for faster resolution times.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-purple-100 text-purple-800">OpenAI</span>
+                            <span class="integration-badge bg-teal-100 text-teal-800">Zendesk</span>
+                            <span class="integration-badge bg-red-100 text-red-800">Slack</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>10 steps</span>
+                            <span>⏱️ 50 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <!-- Finance Templates -->
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="finance">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">📄</div>
+                        <div class="text-sm text-gray-600">Invoice Processing</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Invoice Automation</h3>
+                            <span class="difficulty-badge difficulty-medium">Medium</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Automatically process invoices, send payment reminders, and update accounting records when payments are received.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-green-100 text-green-800">QuickBooks</span>
+                            <span class="integration-badge bg-blue-100 text-blue-800">Gmail</span>
+                            <span class="integration-badge bg-purple-100 text-purple-800">Stripe</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>9 steps</span>
+                            <span>⏱️ 40 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="finance">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">📊</div>
+                        <div class="text-sm text-gray-600">Financial Reporting</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Monthly Financial Dashboard</h3>
+                            <span class="difficulty-badge difficulty-hard">Hard</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Create comprehensive monthly financial reports by aggregating data from multiple sources with automated insights.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-green-100 text-green-800">QuickBooks</span>
+                            <span class="integration-badge bg-pink-100 text-pink-800">Sheets</span>
+                            <span class="integration-badge bg-indigo-100 text-indigo-800">Data Studio</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>11 steps</span>
+                            <span>⏱️ 55 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="finance">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">💳</div>
+                        <div class="text-sm text-gray-600">Expense Management</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Expense Approval Workflow</h3>
+                            <span class="difficulty-badge difficulty-medium">Medium</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Streamline expense approvals with automated routing, receipt verification, and reimbursement processing.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-green-100 text-green-800">Expensify</span>
+                            <span class="integration-badge bg-blue-100 text-blue-800">Gmail</span>
+                            <span class="integration-badge bg-purple-100 text-purple-800">Slack</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>8 steps</span>
+                            <span>⏱️ 35 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <!-- HR Templates -->
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="hr">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">👥</div>
+                        <div class="text-sm text-gray-600">Employee Onboarding</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Employee Onboarding Flow</h3>
+                            <span class="difficulty-badge difficulty-medium">Medium</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Automate the complete employee onboarding process from document collection to system access provisioning.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-green-100 text-green-800">BambooHR</span>
+                            <span class="integration-badge bg-blue-100 text-blue-800">Gmail</span>
+                            <span class="integration-badge bg-purple-100 text-purple-800">Slack</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>10 steps</span>
+                            <span>⏱️ 40 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="hr">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">📋</div>
+                        <div class="text-sm text-gray-600">Performance Reviews</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Performance Review Cycle</h3>
+                            <span class="difficulty-badge difficulty-hard">Hard</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Manage the entire performance review cycle with automated reminders, feedback collection, and reporting.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-green-100 text-green-800">BambooHR</span>
+                            <span class="integration-badge bg-blue-100 text-blue-800">Gmail</span>
+                            <span class="integration-badge bg-green-100 text-green-800">Sheets</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>14 steps</span>
+                            <span>⏱️ 60 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+
+                <div class="template-card bg-white rounded-xl shadow-sm border border-gray-200 p-6" data-category="hr">
+                    <div class="template-preview rounded-lg p-8 mb-4 text-center">
+                        <div class="text-4xl mb-2">🏖️</div>
+                        <div class="text-sm text-gray-600">Leave Management</div>
+                    </div>
+                    <div class="mb-4">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="text-lg font-semibold text-gray-900">Leave Request Workflow</h3>
+                            <span class="difficulty-badge difficulty-easy">Easy</span>
+                        </div>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Automate leave request submissions, approvals, and calendar updates with team notifications.
+                        </p>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <span class="integration-badge bg-green-100 text-green-800">BambooHR</span>
+                            <span class="integration-badge bg-red-100 text-red-800">Calendar</span>
+                            <span class="integration-badge bg-purple-100 text-purple-800">Slack</span>
+                        </div>
+                        <div class="flex items-center justify-between text-sm text-gray-500">
+                            <span>6 steps</span>
+                            <span>⏱️ 20 min setup</span>
+                        </div>
+                    </div>
+                    <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium hover:bg-emerald-600 transition-colors">
+                        Use Template
+                    </button>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button class="bg-emerald-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-emerald-600 transition-colors">
+                    Load More Templates
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold text-emerald-500 mb-4">Ezy AI</div>
+                    <p class="text-gray-400 mb-4">
+                        The leading white-label automation platform for agencies. Build, deploy, and manage workflows at scale.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Product</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Features</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Integrations</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Templates</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">About</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Documentation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">API Reference</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Status</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 Ezy AI. All rights reserved. Built with ❤️ for agencies worldwide.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize page functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initAnimations();
+            initFilters();
+            initSearch();
+            initTemplateCards();
+        });
+
+        // Initialize entrance animations
+        function initAnimations() {
+            // Animate template cards
+            anime({
+                targets: '.template-card',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100),
+                duration: 600,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        // Initialize category filters
+        function initFilters() {
+            const filterButtons = document.querySelectorAll('.category-filter');
+            const templateCards = document.querySelectorAll('.template-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Update active state
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    const category = this.dataset.category;
+                    
+                    // Filter templates
+                    templateCards.forEach(card => {
+                        if (category === 'all' || card.dataset.category === category) {
+                            card.style.display = 'block';
+                            anime({
+                                targets: card,
+                                opacity: [0, 1],
+                                scale: [0.9, 1],
+                                duration: 300,
+                                easing: 'easeOutQuad'
+                            });
+                        } else {
+                            anime({
+                                targets: card,
+                                opacity: 0,
+                                scale: 0.9,
+                                duration: 200,
+                                easing: 'easeInQuad',
+                                complete: () => {
+                                    card.style.display = 'none';
+                                }
+                            });
+                        }
+                    });
+                });
+            });
+        }
+
+        // Initialize search functionality
+        function initSearch() {
+            const searchInput = document.getElementById('searchInput');
+            const templateCards = document.querySelectorAll('.template-card');
+
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.toLowerCase();
+                
+                templateCards.forEach(card => {
+                    const title = card.querySelector('h3').textContent.toLowerCase();
+                    const description = card.querySelector('p').textContent.toLowerCase();
+                    const integrations = Array.from(card.querySelectorAll('.integration-badge'))
+                        .map(badge => badge.textContent.toLowerCase()).join(' ');
+                    
+                    const matches = title.includes(searchTerm) || 
+                                  description.includes(searchTerm) || 
+                                  integrations.includes(searchTerm);
+                    
+                    if (matches || searchTerm === '') {
+                        card.style.display = 'block';
+                        anime({
+                            targets: card,
+                            opacity: [0, 1],
+                            scale: [0.9, 1],
+                            duration: 300,
+                            easing: 'easeOutQuad'
+                        });
+                    } else {
+                        anime({
+                            targets: card,
+                            opacity: 0,
+                            scale: 0.9,
+                            duration: 200,
+                            easing: 'easeInQuad',
+                            complete: () => {
+                                card.style.display = 'none';
+                            }
+                        });
+                    }
+                });
+            });
+        }
+
+        // Initialize template card interactions
+        function initTemplateCards() {
+            const templateCards = document.querySelectorAll('.template-card');
+            
+            templateCards.forEach(card => {
+                // Add hover effect
+                card.addEventListener('mouseenter', function() {
+                    anime({
+                        targets: this,
+                        translateY: -4,
+                        boxShadow: '0 12px 24px rgba(0,0,0,0.1)',
+                        duration: 200,
+                        easing: 'easeOutQuad'
+                    });
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    anime({
+                        targets: this,
+                        translateY: 0,
+                        boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
+                        duration: 200,
+                        easing: 'easeOutQuad'
+                    });
+                });
+
+                // Add click handler
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('h3').textContent;
+                    const description = this.querySelector('p').textContent;
+                    const integrations = Array.from(this.querySelectorAll('.integration-badge'))
+                        .map(badge => badge.textContent).join(', ');
+                    const steps = this.querySelector('.text-gray-500').textContent.split('•')[0].trim();
+                    
+                    showTemplateModal(title, description, integrations, steps);
+                });
+            });
+        }
+
+        // Show template details modal
+        function showTemplateModal(title, description, integrations, steps) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-8 max-w-2xl mx-4 transform scale-0 max-h-[90vh] overflow-y-auto">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900">${title}</h3>
+                        <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Description</h4>
+                            <p class="text-gray-600">${description}</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Required Integrations</h4>
+                            <div class="flex flex-wrap gap-2">
+                                ${integrations.split(', ').map(integration => 
+                                    `<span class="integration-badge bg-gray-100 text-gray-800">${integration}</span>`
+                                ).join('')}
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-2">What's Included</h4>
+                            <ul class="text-gray-600 space-y-1">
+                                <li>• ${steps} automated steps</li>
+                                <li>• Pre-configured triggers and actions</li>
+                                <li>• Error handling and notifications</li>
+                                <li>• Performance tracking and analytics</li>
+                                <li>• Customizable templates and messages</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="flex space-x-4">
+                            <button class="flex-1 bg-emerald-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-emerald-600 transition-colors" onclick="useTemplate('${title}')">
+                                Use This Template
+                            </button>
+                            <button class="flex-1 bg-gray-200 text-gray-700 py-3 px-6 rounded-lg font-semibold hover:bg-gray-300 transition-colors" onclick="previewTemplate('${title}')">
+                                Preview Workflow
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            anime({
+                targets: modal.querySelector('div'),
+                scale: [0, 1],
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutBack'
+            });
+            
+            window.currentModal = modal;
+        }
+
+        // Use template function
+        function useTemplate(templateName) {
+            closeModal();
+            showModal('Template Setup', `Setting up "${templateName}" template. In the full version, this would open the automation builder with the template pre-loaded and guide you through customization.`);
+        }
+
+        // Preview template function
+        function previewTemplate(templateName) {
+            closeModal();
+            showModal('Template Preview', `Previewing "${templateName}" workflow. In the full version, this would show a visual representation of the automation steps and data flow.`);
+        }
+
+        // Close modal function
+        function closeModal() {
+            if (window.currentModal) {
+                anime({
+                    targets: window.currentModal.querySelector('div'),
+                    scale: 0,
+                    opacity: 0,
+                    duration: 200,
+                    easing: 'easeInBack',
+                    complete: () => {
+                        window.currentModal.remove();
+                        window.currentModal = null;
+                    }
+                });
+            }
+        }
+
+        // Simple modal function for other interactions
+        function showModal(title, message) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-8 max-w-md mx-4 transform scale-0">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">${title}</h3>
+                    <p class="text-gray-600 mb-6">${message}</p>
+                    <div class="flex space-x-4">
+                        <button class="flex-1 bg-emerald-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-emerald-600 transition-colors" onclick="closeModal()">
+                            Got it
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            anime({
+                targets: modal.querySelector('div'),
+                scale: [0, 1],
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutBack'
+            });
+            
+            window.currentModal = modal;
+        }
+
+        // Add loading states for buttons
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'BUTTON' && e.target.textContent.includes('Use Template')) {
+                const button = e.target;
+                const originalText = button.textContent;
+                
+                button.textContent = 'Loading...';
+                button.disabled = true;
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.disabled = false;
+                    
+                    const title = e.target.closest('.template-card').querySelector('h3').textContent;
+                    showTemplateModal(title, 'Template description would go here.', 'Integration details', '5 steps');
+                }, 1000);
+            }
+        });
+    </script>
+</body>
+</html>

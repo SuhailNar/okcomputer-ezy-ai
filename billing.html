@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing & Subscriptions - Ezy AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        :root {
+            --emerald: #10B981;
+            --black: #1F2937;
+            --slate: #64748B;
+            --light-gray: #F8FAFC;
+        }
+        
+        .sidebar {
+            background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+        }
+        
+        .nav-item {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:hover {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--emerald);
+        }
+        
+        .nav-item.active {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--emerald);
+            border-right: 3px solid var(--emerald);
+        }
+        
+        .plan-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .plan-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        
+        .plan-card.selected {
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+        }
+        
+        .billing-card {
+            transition: all 0.3s ease;
+        }
+        
+        .billing-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        }
+        
+        .usage-bar {
+            height: 8px;
+            background: #E5E7EB;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .usage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10B981 0%, #059669 100%);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        .usage-fill.warning {
+            background: linear-gradient(90deg, #F59E0B 0%, #D97706 100%);
+        }
+        
+        .usage-fill.danger {
+            background: linear-gradient(90deg, #EF4444 0%, #DC2626 100%);
+        }
+        
+        .invoice-row {
+            transition: all 0.3s ease;
+        }
+        
+        .invoice-row:hover {
+            background: #F8FAFC;
+        }
+        
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        
+        .status-paid {
+            background: #D1FAE5;
+            color: #065F46;
+        }
+        
+        .status-pending {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+        
+        .status-overdue {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--emerald) 0%, #059669 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+    <div class="flex h-screen">
+        <!-- Sidebar -->
+        <div class="sidebar w-64 text-white">
+            <div class="p-6">
+                <div class="text-2xl font-bold text-emerald-500 mb-8">Ezy AI</div>
+                <nav class="space-y-2">
+                    <a href="dashboard.html" class="nav-item flex items-center px-4 py-3 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2H5a2 2 0 00-2-2z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5a2 2 0 012-2h2a2 2 0 012 2v0a2 2 0 01-2 2H10a2 2 0 01-2-2v0z"></path>
+                        </svg>
+                        Dashboard
+                    </a>
+                    <a href="analytics.html" class="nav-item flex items-center px-4 py-3 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                        Analytics
+                    </a>
+                    <a href="workflows.html" class="nav-item flex items-center px-4 py-3 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                        Workflows
+                    </a>
+                    <a href="billing.html" class="nav-item active flex items-center px-4 py-3 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path>
+                        </svg>
+                        Billing
+                    </a>
+                    <a href="team.html" class="nav-item flex items-center px-4 py-3 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                        Team
+                    </a>
+                    <a href="settings.html" class="nav-item flex items-center px-4 py-3 rounded-lg">
+                        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                        Settings
+                    </a>
+                </nav>
+            </div>
+            
+            <div class="absolute bottom-6 left-6 right-6">
+                <div class="bg-emerald-500 text-white p-4 rounded-lg">
+                    <div class="text-sm font-semibold mb-1">Upgrade to Pro</div>
+                    <div class="text-xs opacity-90 mb-2">Get unlimited workflows and advanced features</div>
+                    <button class="w-full bg-white text-emerald-600 py-2 px-3 rounded text-sm font-semibold hover:bg-gray-100 transition-colors">
+                        Upgrade Now
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="flex-1 overflow-auto">
+            <!-- Header -->
+            <header class="bg-white border-b border-gray-200 px-6 py-4">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-2xl font-bold text-gray-900">Billing & Subscriptions</h1>
+                        <p class="text-gray-600">Manage your subscription, payment methods, and billing history</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="bg-emerald-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-emerald-600 transition-colors">
+                            Upgrade Plan
+                        </button>
+                        <div class="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center text-white font-semibold">
+                            AU
+                        </div>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Billing Content -->
+            <div class="p-6">
+                <!-- Current Subscription -->
+                <div class="billing-card bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-lg font-semibold text-gray-900">Current Subscription</h3>
+                        <span class="status-badge status-paid">Active</span>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="text-xl font-bold text-gray-900 mb-2">Agency Pro Plan</h4>
+                            <p class="text-gray-600 mb-4">Perfect for growing agencies with multiple clients</p>
+                            
+                            <div class="space-y-2 mb-6">
+                                <div class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Up to 500 client accounts
+                                </div>
+                                <div class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    All 500+ templates
+                                </div>
+                                <div class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    50+ integrations
+                                </div>
+                                <div class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    API access
+                                </div>
+                                <div class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Priority support
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-baseline mb-4">
+                                <span class="text-3xl font-bold text-gray-900">$997</span>
+                                <span class="text-gray-600 ml-1">/month</span>
+                            </div>
+                            
+                            <div class="text-sm text-gray-600">
+                                Next billing date: <span class="font-medium">January 15, 2025</span>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-6">
+                            <div class="bg-gray-50 p-4 rounded-lg">
+                                <h5 class="font-semibold text-gray-900 mb-3">Usage This Month</h5>
+                                
+                                <div class="space-y-4">
+                                    <div>
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-sm text-gray-600">Workflows</span>
+                                            <span class="text-sm font-medium text-gray-900">24 / 500</span>
+                                        </div>
+                                        <div class="usage-bar">
+                                            <div class="usage-fill" style="width: 4.8%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-sm text-gray-600">Executions</span>
+                                            <span class="text-sm font-medium text-gray-900">8,247 / 100,000</span>
+                                        </div>
+                                        <div class="usage-bar">
+                                            <div class="usage-fill" style="width: 8.2%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-sm text-gray-600">Storage</span>
+                                            <span class="text-sm font-medium text-gray-900">2.1 GB / 10 GB</span>
+                                        </div>
+                                        <div class="usage-bar">
+                                            <div class="usage-fill" style="width: 21%"></div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <div class="flex justify-between items-center mb-1">
+                                            <span class="text-sm text-gray-600">Team Members</span>
+                                            <span class="text-sm font-medium text-gray-900">8 / 25</span>
+                                        </div>
+                                        <div class="usage-bar">
+                                            <div class="usage-fill" style="width: 32%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex space-x-3">
+                                <button class="flex-1 btn-primary text-white py-2 px-4 rounded-lg font-medium">
+                                    Change Plan
+                                </button>
+                                <button class="flex-1 border border-gray-300 text-gray-700 py-2 px-4 rounded-lg font-medium hover:bg-gray-50 transition-colors">
+                                    Cancel Subscription
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Available Plans -->
+                <div class="mb-8">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-6">Available Plans</h3>
+                    
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <!-- Agency Starter -->
+                        <div class="plan-card bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                            <div class="text-center mb-6">
+                                <h4 class="text-xl font-bold text-gray-900 mb-2">Agency Starter</h4>
+                                <div class="text-3xl font-bold text-emerald-600 mb-1">$297</div>
+                                <div class="text-gray-600 text-sm">per month</div>
+                            </div>
+                            
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Up to 50 client accounts
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    100+ automation templates
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    25+ integrations
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    White-label branding
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Email support
+                                </li>
+                            </ul>
+                            
+                            <button class="w-full border border-gray-300 text-gray-700 py-2 px-4 rounded-lg font-medium hover:bg-gray-50 transition-colors">
+                                Downgrade
+                            </button>
+                        </div>
+                        
+                        <!-- Agency Pro (Current) -->
+                        <div class="plan-card bg-white rounded-xl shadow-sm border-2 border-emerald-500 p-6 relative">
+                            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+                                <span class="bg-emerald-500 text-white px-3 py-1 rounded-full text-xs font-semibold">Current Plan</span>
+                            </div>
+                            
+                            <div class="text-center mb-6">
+                                <h4 class="text-xl font-bold text-gray-900 mb-2">Agency Pro</h4>
+                                <div class="text-3xl font-bold text-emerald-600 mb-1">$997</div>
+                                <div class="text-gray-600 text-sm">per month</div>
+                            </div>
+                            
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Up to 500 client accounts
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    All 500+ templates
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    50+ integrations
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Custom domain branding
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    API access
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Priority support
+                                </li>
+                            </ul>
+                            
+                            <button class="w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium cursor-default">
+                                Current Plan
+                            </button>
+                        </div>
+                        
+                        <!-- Enterprise -->
+                        <div class="plan-card bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                            <div class="text-center mb-6">
+                                <h4 class="text-xl font-bold text-gray-900 mb-2">Enterprise</h4>
+                                <div class="text-3xl font-bold text-purple-600 mb-1">$2,997</div>
+                                <div class="text-gray-600 text-sm">per month</div>
+                            </div>
+                            
+                            <ul class="space-y-3 mb-6">
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Unlimited client accounts
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    All features included
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Custom integrations
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Dedicated account manager
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    Custom development
+                                </li>
+                                <li class="flex items-center text-sm text-gray-600">
+                                    <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                    </svg>
+                                    99.9% SLA guarantee
+                                </li>
+                            </ul>
+                            
+                            <button class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg font-medium hover:bg-purple-700 transition-colors">
+                                Upgrade to Enterprise
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Billing History -->
+                <div class="billing-card bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-lg font-semibold text-gray-900">Billing History</h3>
+                            <button class="text-emerald-600 hover:text-emerald-700 text-sm font-medium">
+                                Download All Invoices
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Invoice #</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Description</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Amount</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="invoice-row">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Dec 15, 2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">#INV-2024-0012</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">Agency Pro Plan - December 2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">$997.00</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="status-badge status-paid">Paid</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                        <button class="text-emerald-600 hover:text-emerald-700 mr-3">Download</button>
+                                        <button class="text-gray-600 hover:text-gray-700">View</button>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="invoice-row">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Nov 15, 2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">#INV-2024-0011</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">Agency Pro Plan - November 2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">$997.00</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="status-badge status-paid">Paid</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                        <button class="text-emerald-600 hover:text-emerald-700 mr-3">Download</button>
+                                        <button class="text-gray-600 hover:text-gray-700">View</button>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="invoice-row">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Oct 15, 2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">#INV-2024-0010</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">Agency Pro Plan - October 2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">$997.00</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="status-badge status-paid">Paid</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                        <button class="text-emerald-600 hover:text-emerald-700 mr-3">Download</button>
+                                        <button class="text-gray-600 hover:text-gray-700">View</button>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="invoice-row">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Sep 15, 2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">#INV-2024-0009</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">Agency Starter Plan - September 2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">$297.00</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="status-badge status-paid">Paid</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                        <button class="text-emerald-600 hover:text-emerald-700 mr-3">Download</button>
+                                        <button class="text-gray-600 hover:text-gray-700">View</button>
+                                    </td>
+                                </tr>
+                                
+                                <tr class="invoice-row">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">Aug 15, 2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">#INV-2024-0008</td>
+                                    <td class="px-6 py-4 text-sm text-gray-900">Agency Starter Plan - August 2024</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">$297.00</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="status-badge status-paid">Paid</span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                        <button class="text-emerald-600 hover:text-emerald-700 mr-3">Download</button>
+                                        <button class="text-gray-600 hover:text-gray-700">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize billing page
+        document.addEventListener('DOMContentLoaded', function() {
+            initBillingSystem();
+            initPlanSelection();
+            initAnimations();
+        });
+
+        // Initialize billing system
+        function initBillingSystem() {
+            const billingManager = getBillingManager();
+            const user = getCurrentUser();
+            
+            if (user) {
+                loadUserBilling(user.id);
+            }
+        }
+
+        // Load user billing information
+        function loadUserBilling(userId) {
+            const billingManager = getBillingManager();
+            const subscription = billingManager.getUserSubscription(userId);
+            
+            if (subscription) {
+                updateBillingUI(subscription);
+            } else {
+                // Create demo subscription
+                const demoSubscription = billingManager.createDemoSubscription(userId, 'agency_pro');
+                updateBillingUI(demoSubscription);
+            }
+        }
+
+        // Update billing UI
+        function updateBillingUI(subscription) {
+            const billingManager = getBillingManager();
+            const plan = billingManager.getPlan(subscription.planId);
+            
+            // Update plan name and price
+            const planName = document.querySelector('.text-xl.font-bold.text-gray-900');
+            if (planName) {
+                planName.textContent = plan.name + ' Plan';
+            }
+            
+            // Update billing date
+            const billingDate = new Date(subscription.currentPeriodEnd);
+            const billingDateElement = document.querySelector('.text-sm.text-gray-600 .font-medium');
+            if (billingDateElement) {
+                billingDateElement.textContent = billingDate.toLocaleDateString('en-US', {
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            }
+        }
+
+        // Initialize plan selection
+        function initPlanSelection() {
+            const planCards = document.querySelectorAll('.plan-card');
+            
+            planCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    // Remove selection from other cards
+                    planCards.forEach(c => c.classList.remove('selected'));
+                    
+                    // Add selection to clicked card
+                    this.classList.add('selected');
+                    
+                    // Show plan details
+                    const planName = this.querySelector('h4').textContent;
+                    showPlanDetails(planName);
+                });
+            });
+        }
+
+        // Show plan details
+        function showPlanDetails(planName) {
+            const planDetails = {
+                'Agency Starter': {
+                    price: 297,
+                    features: ['Up to 50 client accounts', '100+ automation templates', '25+ integrations', 'White-label branding', 'Email support'],
+                    limits: { workflows: 50, executions: 10000, storage: 1, integrations: 10, teamMembers: 5 }
+                },
+                'Agency Pro': {
+                    price: 997,
+                    features: ['Up to 500 client accounts', 'All 500+ templates', '50+ integrations', 'Custom domain branding', 'API access', 'Priority support'],
+                    limits: { workflows: 500, executions: 100000, storage: 10, integrations: 50, teamMembers: 25 }
+                },
+                'Enterprise': {
+                    price: 2997,
+                    features: ['Unlimited client accounts', 'All features included', 'All integrations + custom', 'Dedicated account manager', 'Custom development', '99.9% SLA guarantee'],
+                    limits: { workflows: -1, executions: -1, storage: -1, integrations: -1, teamMembers: -1 }
+                }
+            };
+            
+            const plan = planDetails[planName];
+            if (plan) {
+                showPlanModal(planName, plan);
+            }
+        }
+
+        // Show plan modal
+        function showPlanModal(planName, plan) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            modal.innerHTML = `
+                <div class="bg-white rounded-2xl p-8 max-w-md mx-4 transform scale-0">
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-bold text-gray-900">${planName}</h3>
+                        <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <div class="text-4xl font-bold text-emerald-600 mb-2">$${plan.price}</div>
+                        <div class="text-gray-600">per month</div>
+                    </div>
+                    
+                    <ul class="space-y-2 mb-6">
+                        ${plan.features.map(feature => `
+                            <li class="flex items-center text-sm text-gray-600">
+                                <svg class="w-4 h-4 mr-2 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                                </svg>
+                                ${feature}
+                            </li>
+                        `).join('')}
+                    </ul>
+                    
+                    <div class="flex space-x-4">
+                        <button class="flex-1 bg-emerald-500 text-white py-3 px-6 rounded-lg font-semibold hover:bg-emerald-600 transition-colors" onclick="upgradePlan('${planName}')">
+                            Upgrade Now
+                        </button>
+                        <button class="flex-1 bg-gray-200 text-gray-700 py-3 px-6 rounded-lg font-semibold hover:bg-gray-300 transition-colors" onclick="closeModal()">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            anime({
+                targets: modal.querySelector('div'),
+                scale: [0, 1],
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutBack'
+            });
+            
+            window.currentModal = modal;
+        }
+
+        // Upgrade plan
+        function upgradePlan(planName) {
+            closeModal();
+            
+            // Simulate upgrade process
+            showNotification(`Upgrading to ${planName}...`, 'info');
+            
+            setTimeout(() => {
+                showNotification(`Successfully upgraded to ${planName}!`, 'success');
+                
+                // Update UI
+                updatePlanUI(planName);
+            }, 2000);
+        }
+
+        // Update plan UI
+        function updatePlanUI(planName) {
+            // Update current plan display
+            const currentPlanElement = document.querySelector('.text-xl.font-bold.text-gray-900');
+            if (currentPlanElement) {
+                currentPlanElement.textContent = planName + ' Plan';
+            }
+            
+            // Update plan cards
+            const planCards = document.querySelectorAll('.plan-card');
+            planCards.forEach(card => {
+                const cardPlanName = card.querySelector('h4').textContent;
+                if (cardPlanName === planName) {
+                    card.classList.add('border-emerald-500');
+                    card.querySelector('button').textContent = 'Current Plan';
+                    card.querySelector('button').className = 'w-full bg-emerald-500 text-white py-2 px-4 rounded-lg font-medium cursor-default';
+                } else {
+                    card.classList.remove('border-emerald-500');
+                    card.querySelector('button').textContent = cardPlanName === 'Agency Starter' ? 'Downgrade' : 'Upgrade to ' + cardPlanName;
+                    card.querySelector('button').className = 'w-full border border-gray-300 text-gray-700 py-2 px-4 rounded-lg font-medium hover:bg-gray-50 transition-colors';
+                }
+            });
+        }
+
+        // Close modal function
+        function closeModal() {
+            if (window.currentModal) {
+                anime({
+                    targets: window.currentModal.querySelector('div'),
+                    scale: 0,
+                    opacity: 0,
+                    duration: 200,
+                    easing: 'easeInBack',
+                    complete: () => {
+                        window.currentModal.remove();
+                        window.currentModal = null;
+                    }
+                });
+            }
+        }
+
+        // Initialize animations
+        function initAnimations() {
+            // Animate billing cards
+            anime({
+                targets: '.billing-card',
+                scale: [0.95, 1],
+                opacity: [0, 1],
+                delay: anime.stagger(150),
+                duration: 500,
+                easing: 'easeOutQuad'
+            });
+
+            // Animate plan cards
+            anime({
+                targets: '.plan-card',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100, {start: 300}),
+                duration: 600,
+                easing: 'easeOutQuad'
+            });
+
+            // Animate table rows
+            anime({
+                targets: '.invoice-row',
+                translateX: [-20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(50, {start: 600}),
+                duration: 400,
+                easing: 'easeOutQuad'
+            });
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 ${getNotificationClass(type)}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Animate in
+            anime({
+                targets: notification,
+                translateX: [300, 0],
+                opacity: [0, 1],
+                duration: 300,
+                easing: 'easeOutQuad'
+            });
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                anime({
+                    targets: notification,
+                    translateX: 300,
+                    opacity: 0,
+                    duration: 300,
+                    easing: 'easeInQuad',
+                    complete: () => notification.remove()
+                });
+            }, 5000);
+        }
+
+        function getNotificationClass(type) {
+            const classes = {
+                success: 'bg-green-500 text-white',
+                error: 'bg-red-500 text-white',
+                warning: 'bg-yellow-500 text-black',
+                info: 'bg-blue-500 text-white'
+            };
+            return classes[type] || classes.info;
+        }
+
+        // Add click handlers for buttons
+        document.addEventListener('click', function(e) {
+            if (e.target.textContent.includes('Change Plan')) {
+                e.preventDefault();
+                showNotification('Plan change feature coming soon!', 'info');
+            }
+            
+            if (e.target.textContent.includes('Cancel Subscription')) {
+                e.preventDefault();
+                if (confirm('Are you sure you want to cancel your subscription?')) {
+                    showNotification('Subscription cancellation processed', 'success');
+                }
+            }
+            
+            if (e.target.textContent.includes('Download')) {
+                e.preventDefault();
+                showNotification('Invoice download started', 'success');
+            }
+            
+            if (e.target.textContent.includes('View')) {
+                e.preventDefault();
+                showNotification('Invoice viewer opening...', 'info');
+            }
+        });
+
+        // Export functions for global use
+        window.upgradePlan = upgradePlan;
+        window.closeModal = closeModal;
+    </script>
+</body>
+</html>

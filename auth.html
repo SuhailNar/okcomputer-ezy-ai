@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In - Ezy AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <style>
+        :root {
+            --emerald: #10B981;
+            --black: #1F2937;
+            --slate: #64748B;
+            --light-gray: #F8FAFC;
+        }
+        
+        .auth-bg {
+            background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .auth-card {
+            transition: all 0.3s ease;
+        }
+        
+        .auth-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .form-input {
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            border-color: var(--emerald);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--emerald) 0%, #059669 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .auth-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active {
+            background: var(--emerald);
+            color: white;
+        }
+    </style>
+</head>
+<body class="auth-bg min-h-screen flex items-center justify-center p-4">
+    <canvas class="particle-canvas" id="particleCanvas"></canvas>
+    
+    <div class="auth-content w-full max-w-md">
+        <div class="auth-card bg-white rounded-2xl shadow-xl p-8">
+            <!-- Logo -->
+            <div class="text-center mb-8">
+                <div class="text-3xl font-bold text-emerald-600 mb-2">Ezy AI</div>
+                <p class="text-gray-600">Welcome to your automation platform</p>
+            </div>
+            
+            <!-- Tabs -->
+            <div class="flex mb-6 bg-gray-100 rounded-lg p-1">
+                <button class="tab-button flex-1 py-2 px-4 rounded-md text-sm font-medium active" onclick="switchTab('signin')">
+                    Sign In
+                </button>
+                <button class="tab-button flex-1 py-2 px-4 rounded-md text-sm font-medium text-gray-600" onclick="switchTab('signup')">
+                    Sign Up
+                </button>
+            </div>
+            
+            <!-- Sign In Form -->
+            <form id="signinForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <input type="email" 
+                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" 
+                           placeholder="Enter your email"
+                           required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" 
+                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" 
+                           placeholder="Enter your password"
+                           required>
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500">
+                        <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                    </label>
+                    <a href="#" class="text-sm text-emerald-600 hover:text-emerald-700">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="btn-primary w-full text-white py-3 px-4 rounded-lg font-semibold">
+                    Sign In
+                </button>
+            </form>
+            
+            <!-- Sign Up Form -->
+            <form id="signupForm" class="space-y-4 hidden">
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                        <input type="text" 
+                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" 
+                               placeholder="John"
+                               required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                        <input type="text" 
+                               class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" 
+                               placeholder="Doe"
+                               required>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <input type="email" 
+                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" 
+                           placeholder="Enter your email"
+                           required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Company Name</label>
+                    <input type="text" 
+                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" 
+                           placeholder="Your Agency Name"
+                           required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" 
+                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" 
+                           placeholder="Create a password"
+                           required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                    <input type="password" 
+                           class="form-input w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none" 
+                           placeholder="Confirm your password"
+                           required>
+                </div>
+                
+                <div class="flex items-center">
+                    <input type="checkbox" class="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500" required>
+                    <span class="ml-2 text-sm text-gray-600">I agree to the <a href="#" class="text-emerald-600 hover:text-emerald-700">Terms of Service</a></span>
+                </div>
+                
+                <button type="submit" class="btn-primary w-full text-white py-3 px-4 rounded-lg font-semibold">
+                    Create Account
+                </button>
+            </form>
+            
+            <!-- Demo Accounts -->
+            <div class="mt-8 pt-6 border-t border-gray-200">
+                <div class="text-center">
+                    <p class="text-sm text-gray-600 mb-4">Try with demo accounts:</p>
+                    <div class="space-y-2">
+                        <button onclick="useDemoAccount('admin')" class="w-full text-left p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-medium text-gray-900">Admin Dashboard</span>
+                                <span class="text-xs text-gray-500">Full Access</span>
+                            </div>
+                            <div class="text-xs text-gray-500">admin@demo.com / password123</div>
+                        </button>
+                        
+                        <button onclick="useDemoAccount('client')" class="w-full text-left p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm font-medium text-gray-900">Client Portal</span>
+                                <span class="text-xs text-gray-500">Limited Access</span>
+                            </div>
+                            <div class="text-xs text-gray-500">client@demo.com / password123</div>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize particle background
+        document.addEventListener('DOMContentLoaded', function() {
+            initParticleCanvas();
+            initAuthSystem();
+        });
+
+        // Particle canvas animation
+        function initParticleCanvas() {
+            const canvas = document.getElementById('particleCanvas');
+            const ctx = canvas.getContext('2d');
+            let particles = [];
+            
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            class Particle {
+                constructor() {
+                    this.x = Math.random() * canvas.width;
+                    this.y = Math.random() * canvas.height;
+                    this.vx = (Math.random() - 0.5) * 0.5;
+                    this.vy = (Math.random() - 0.5) * 0.5;
+                    this.radius = Math.random() * 2 + 1;
+                    this.opacity = Math.random() * 0.3 + 0.1;
+                }
+                
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    
+                    if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                    if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+                }
+                
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(16, 185, 129, ${this.opacity})`;
+                    ctx.fill();
+                }
+            }
+            
+            function createParticles() {
+                particles = [];
+                const particleCount = Math.floor((canvas.width * canvas.height) / 15000);
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push(new Particle());
+                }
+            }
+            
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                particles.forEach(particle => {
+                    particle.update();
+                    particle.draw();
+                });
+                requestAnimationFrame(animate);
+            }
+            
+            resizeCanvas();
+            createParticles();
+            animate();
+            
+            window.addEventListener('resize', () => {
+                resizeCanvas();
+                createParticles();
+            });
+        }
+
+        // Authentication system
+        function initAuthSystem() {
+            const signinForm = document.getElementById('signinForm');
+            const signupForm = document.getElementById('signupForm');
+            
+            signinForm.addEventListener('submit', handleSignIn);
+            signupForm.addEventListener('submit', handleSignUp);
+        }
+
+        function switchTab(tab) {
+            const signinForm = document.getElementById('signinForm');
+            const signupForm = document.getElementById('signupForm');
+            const tabButtons = document.querySelectorAll('.tab-button');
+            
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            
+            if (tab === 'signin') {
+                signinForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+                tabButtons[0].classList.add('active');
+                tabButtons[1].classList.remove('active');
+            } else {
+                signinForm.classList.add('hidden');
+                signupForm.classList.remove('hidden');
+                tabButtons[0].classList.remove('active');
+                tabButtons[1].classList.add('active');
+            }
+        }
+
+        function handleSignIn(e) {
+            e.preventDefault();
+            const email = e.target.querySelector('input[type="email"]').value;
+            const password = e.target.querySelector('input[type="password"]').value;
+            
+            // Simulate authentication
+            showLoading();
+            
+            setTimeout(() => {
+                const user = authenticateUser(email, password);
+                if (user) {
+                    loginUser(user);
+                    window.location.href = user.role === 'admin' ? 'dashboard.html' : 'portal.html';
+                } else {
+                    showError('Invalid email or password');
+                }
+                hideLoading();
+            }, 1500);
+        }
+
+        function handleSignUp(e) {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            
+            // Validate form
+            if (formData.get('password') !== formData.get('confirmPassword')) {
+                showError('Passwords do not match');
+                return;
+            }
+            
+            showLoading();
+            
+            setTimeout(() => {
+                const user = createUser(formData);
+                loginUser(user);
+                window.location.href = 'portal.html';
+                hideLoading();
+            }, 2000);
+        }
+
+        function useDemoAccount(type) {
+            const demoAccounts = {
+                admin: {
+                    id: 'demo-admin',
+                    email: 'admin@demo.com',
+                    name: 'Admin User',
+                    role: 'admin',
+                    company: 'Demo Agency',
+                    plan: 'Agency Pro'
+                },
+                client: {
+                    id: 'demo-client',
+                    email: 'client@demo.com',
+                    name: 'John Demo',
+                    role: 'client',
+                    company: 'Demo Company',
+                    plan: 'Agency Starter'
+                }
+            };
+            
+            const user = demoAccounts[type];
+            loginUser(user);
+            
+            setTimeout(() => {
+                window.location.href = type === 'admin' ? 'dashboard.html' : 'portal.html';
+            }, 500);
+        }
+
+        function authenticateUser(email, password) {
+            // Mock authentication - in real app, this would call an API
+            const users = {
+                'admin@demo.com': {
+                    id: 'demo-admin',
+                    email: 'admin@demo.com',
+                    name: 'Admin User',
+                    role: 'admin',
+                    company: 'Demo Agency',
+                    plan: 'Agency Pro'
+                },
+                'client@demo.com': {
+                    id: 'demo-client',
+                    email: 'client@demo.com',
+                    name: 'John Demo',
+                    role: 'client',
+                    company: 'Demo Company',
+                    plan: 'Agency Starter'
+                }
+            };
+            
+            return users[email] || null;
+        }
+
+        function createUser(formData) {
+            // Mock user creation - in real app, this would call an API
+            return {
+                id: 'user-' + Date.now(),
+                email: formData.get('email'),
+                name: formData.get('firstName') + ' ' + formData.get('lastName'),
+                role: 'client',
+                company: formData.get('company'),
+                plan: 'Agency Starter'
+            };
+        }
+
+        function loginUser(user) {
+            localStorage.setItem('ezyai_user', JSON.stringify(user));
+        }
+
+        function showLoading() {
+            const buttons = document.querySelectorAll('button[type="submit"]');
+            buttons.forEach(btn => {
+                btn.textContent = 'Loading...';
+                btn.disabled = true;
+            });
+        }
+
+        function hideLoading() {
+            const buttons = document.querySelectorAll('button[type="submit"]');
+            buttons.forEach(btn => {
+                btn.textContent = btn.id === 'signupForm' ? 'Create Account' : 'Sign In';
+                btn.disabled = false;
+            });
+        }
+
+        function showError(message) {
+            // Create and show error message
+            const errorDiv = document.createElement('div');
+            errorDiv.className = 'bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mt-4';
+            errorDiv.textContent = message;
+            
+            const form = document.querySelector('form:not(.hidden)');
+            form.appendChild(errorDiv);
+            
+            setTimeout(() => {
+                errorDiv.remove();
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

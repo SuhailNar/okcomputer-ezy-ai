@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ezy AI - Turnkey Automation Platform for Agencies</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://unpkg.com/splitting@1.0.6/dist/splitting.js"></script>
+    <link rel="stylesheet" href="https://unpkg.com/splitting@1.0.6/dist/splitting.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <style>
+        :root {
+            --emerald: #10B981;
+            --black: #1F2937;
+            --slate: #64748B;
+            --light-gray: #F8FAFC;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, #1F2937 0%, #111827 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .automation-node {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .automation-node:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+        
+        .workflow-connection {
+            stroke: #10B981;
+            stroke-width: 2;
+            fill: none;
+            stroke-dasharray: 5,5;
+            animation: dash 2s linear infinite;
+        }
+        
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -10;
+            }
+        }
+        
+        .integration-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .integration-icon:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .pricing-card {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .pricing-card:hover {
+            border-color: var(--emerald);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+        
+        .template-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .template-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--emerald);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--emerald);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--emerald) 0%, #059669 100%);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4);
+        }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-white text-gray-900">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm z-50 border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <div class="text-2xl font-bold text-emerald-600">Ezy AI</div>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="nav-link text-gray-700 hover:text-emerald-600">Features</a>
+                    <a href="#integrations" class="nav-link text-gray-700 hover:text-emerald-600">Integrations</a>
+                    <a href="#templates" class="nav-link text-gray-700 hover:text-emerald-600">Templates</a>
+                    <a href="#pricing" class="nav-link text-gray-700 hover:text-emerald-600">Pricing</a>
+                    <a href="dashboard.html" class="nav-link text-gray-700 hover:text-emerald-600">Dashboard</a>
+                    <a href="auth.html" class="btn-primary text-white px-6 py-2 rounded-lg font-medium">Get Started</a>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-700 hover:text-emerald-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg min-h-screen flex items-center pt-16">
+        <canvas class="particle-canvas" id="particleCanvas"></canvas>
+        <div class="hero-content w-full">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="text-white">
+                        <h1 class="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+                            <span id="typed-text"></span>
+                        </h1>
+                        <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+                            The only automation platform built specifically for agencies. White-label our turnkey solution and offer enterprise-grade workflow automation to your clients instantly.
+                        </p>
+                        <div class="flex flex-col sm:flex-row gap-4 mb-12">
+                            <button class="btn-primary text-white px-8 py-4 rounded-lg font-semibold text-lg">
+                                Start Free Trial
+                            </button>
+                            <button class="border-2 border-emerald-500 text-emerald-500 hover:bg-emerald-500 hover:text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300">
+                                Watch Demo
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-8 text-sm text-gray-400">
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-emerald-500 rounded-full mr-2"></div>
+                                <span>50+ Integrations</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-emerald-500 rounded-full mr-2"></div>
+                                <span>100+ Templates</span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-2 h-2 bg-emerald-500 rounded-full mr-2"></div>
+                                <span>White-Label Ready</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <img src="resources/hero-automation.jpg" alt="Automation Platform" class="rounded-2xl shadow-2xl w-full h-auto">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent rounded-2xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Automation Builder Demo -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Build Automations Visually</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Create sophisticated workflows with our drag-and-drop builder. No coding required - just connect your apps and automate your processes.
+                </p>
+            </div>
+            
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden reveal">
+                <div class="grid lg:grid-cols-4 gap-0">
+                    <!-- Integration Library -->
+                    <div class="lg:col-span-1 bg-gray-50 p-6 border-r border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Integrations</h3>
+                        <div class="space-y-3">
+                            <div class="integration-icon bg-blue-100 text-blue-600 cursor-pointer" data-integration="gmail">
+                                📧
+                            </div>
+                            <div class="integration-icon bg-purple-100 text-purple-600 cursor-pointer" data-integration="slack">
+                                💬
+                            </div>
+                            <div class="integration-icon bg-green-100 text-green-600 cursor-pointer" data-integration="drive">
+                                📁
+                            </div>
+                            <div class="integration-icon bg-red-100 text-red-600 cursor-pointer" data-integration="calendar">
+                                📅
+                            </div>
+                            <div class="integration-icon bg-yellow-100 text-yellow-600 cursor-pointer" data-integration="crm">
+                                🤝
+                            </div>
+                            <div class="integration-icon bg-indigo-100 text-indigo-600 cursor-pointer" data-integration="sheets">
+                                📊
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Workflow Canvas -->
+                    <div class="lg:col-span-2 p-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold text-gray-900">Workflow Builder</h3>
+                            <div class="flex space-x-2">
+                                <button class="px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors">
+                                    Test
+                                </button>
+                                <button class="px-4 py-2 bg-emerald-500 text-white rounded-lg hover:bg-emerald-600 transition-colors">
+                                    Deploy
+                                </button>
+                            </div>
+                        </div>
+                        <div id="workflowCanvas" class="relative bg-gray-50 rounded-lg h-96 border-2 border-dashed border-gray-300 overflow-hidden">
+                            <svg class="absolute inset-0 w-full h-full">
+                                <path class="workflow-connection" d="M 120 80 Q 200 80 280 160" id="connection1" style="display: none;"></path>
+                            </svg>
+                            <div class="absolute inset-0 p-4">
+                                <div class="text-center text-gray-500 mt-20">
+                                    <p class="mb-2">Drag integrations here to build your workflow</p>
+                                    <p class="text-sm">Start with a trigger, then add actions</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Configuration Panel -->
+                    <div class="lg:col-span-1 bg-gray-50 p-6 border-l border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Configuration</h3>
+                        <div id="configPanel" class="text-sm text-gray-600">
+                            Select a node to configure its settings
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Everything You Need to Automate</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    From simple tasks to complex workflows, our platform handles it all with enterprise-grade reliability and agency-focused features.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="feature-card bg-white p-8 rounded-2xl border border-gray-200 hover:shadow-lg reveal">
+                    <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Lightning Fast</h3>
+                    <p class="text-gray-600">Execute automations in real-time with our optimized infrastructure. No delays, no queues - just instant results.</p>
+                </div>
+                
+                <div class="feature-card bg-white p-8 rounded-2xl border border-gray-200 hover:shadow-lg reveal">
+                    <div class="w-12 h-12 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">White-Label Ready</h3>
+                    <p class="text-gray-600">Complete branding control with custom domains, logos, and colors. Your clients see your brand, not ours.</p>
+                </div>
+                
+                <div class="feature-card bg-white p-8 rounded-2xl border border-gray-200 hover:shadow-lg reveal">
+                    <div class="w-12 h-12 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Enterprise Security</h3>
+                    <p class="text-gray-600">Bank-level encryption, SOC 2 compliance, and regular security audits. Your data is always protected.</p>
+                </div>
+                
+                <div class="feature-card bg-white p-8 rounded-2xl border border-gray-200 hover:shadow-lg reveal">
+                    <div class="w-12 h-12 bg-red-100 text-red-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Smart Templates</h3>
+                    <p class="text-gray-600">100+ pre-built automation templates for common agency workflows. Customize and deploy in minutes.</p>
+                </div>
+                
+                <div class="feature-card bg-white p-8 rounded-2xl border border-gray-200 hover:shadow-lg reveal">
+                    <div class="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Real-Time Analytics</h3>
+                    <p class="text-gray-600">Monitor automation performance, track time savings, and show ROI to your clients with detailed analytics.</p>
+                </div>
+                
+                <div class="feature-card bg-white p-8 rounded-2xl border border-gray-200 hover:shadow-lg reveal">
+                    <div class="w-12 h-12 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900 mb-4">Team Collaboration</h3>
+                    <p class="text-gray-600">Manage team access, share templates, and collaborate on automations with role-based permissions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Integrations Section -->
+    <section id="integrations" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Connect Your Favorite Tools</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Integrate with 50+ popular business apps and services. Build automations that work across your entire tech stack.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 reveal">
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 text-center">
+                    <div class="text-4xl mb-3">📧</div>
+                    <div class="text-sm font-medium text-gray-900">Gmail</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 text-center">
+                    <div class="text-4xl mb-3">💬</div>
+                    <div class="text-sm font-medium text-gray-900">Slack</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 text-center">
+                    <div class="text-4xl mb-3">📁</div>
+                    <div class="text-sm font-medium text-gray-900">Google Drive</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 text-center">
+                    <div class="text-4xl mb-3">📅</div>
+                    <div class="text-sm font-medium text-gray-900">Calendar</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 text-center">
+                    <div class="text-4xl mb-3">🤝</div>
+                    <div class="text-sm font-medium text-gray-900">HubSpot</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 text-center">
+                    <div class="text-4xl mb-3">📊</div>
+                    <div class="text-sm font-medium text-gray-900">Sheets</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 text-center">
+                    <div class="text-4xl mb-3">🛒</div>
+                    <div class="text-sm font-medium text-gray-900">Shopify</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 text-center">
+                    <div class="text-4xl mb-3">💳</div>
+                    <div class="text-sm font-medium text-gray-900">Stripe</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 text-center">
+                    <div class="text-4xl mb-3">📱</div>
+                    <div class="text-sm font-medium text-gray-900">Twilio</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 text-center">
+                    <div class="text-4xl mb-3">🎥</div>
+                    <div class="text-sm font-medium text-gray-900">Zoom</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 text-center">
+                    <div class="text-4xl mb-3">📈</div>
+                    <div class="text-sm font-medium text-gray-900">Analytics</div>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm hover:shadow-lg transition-all duration-300 text-center">
+                    <div class="text-4xl mb-3">🔧</div>
+                    <div class="text-sm font-medium text-gray-900">+40 More</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Templates Section -->
+    <section id="templates" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Ready-to-Use Templates</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Get started instantly with our library of 100+ pre-built automation templates. Customize and deploy in minutes, not hours.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="template-card bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center mr-3">
+                            📧
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Client Onboarding</h3>
+                            <p class="text-sm text-gray-600">Marketing Agencies</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Automatically send welcome emails, create project folders, and schedule kickoff calls when a new client signs up.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-emerald-600 font-medium">5 Steps</span>
+                        <button class="text-emerald-600 hover:text-emerald-700 font-medium">Use Template →</button>
+                    </div>
+                </div>
+                
+                <div class="template-card bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-purple-100 text-purple-600 rounded-lg flex items-center justify-center mr-3">
+                            🎯
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Lead Qualification</h3>
+                            <p class="text-sm text-gray-600">Sales Teams</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Score and route leads based on form responses, then automatically schedule follow-up actions and notifications.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-emerald-600 font-medium">7 Steps</span>
+                        <button class="text-emerald-600 hover:text-emerald-700 font-medium">Use Template →</button>
+                    </div>
+                </div>
+                
+                <div class="template-card bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-green-100 text-green-600 rounded-lg flex items-center justify-center mr-3">
+                            📊
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Weekly Reporting</h3>
+                            <p class="text-sm text-gray-600">All Businesses</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Generate and send weekly performance reports by aggregating data from multiple sources and formatting insights.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-emerald-600 font-medium">4 Steps</span>
+                        <button class="text-emerald-600 hover:text-emerald-700 font-medium">Use Template →</button>
+                    </div>
+                </div>
+                
+                <div class="template-card bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-red-100 text-red-600 rounded-lg flex items-center justify-center mr-3">
+                            🛒
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">E-commerce Orders</h3>
+                            <p class="text-sm text-gray-600">Online Stores</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Process new orders, update inventory, send confirmations, and create shipping labels automatically.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-emerald-600 font-medium">8 Steps</span>
+                        <button class="text-emerald-600 hover:text-emerald-700 font-medium">Use Template →</button>
+                    </div>
+                </div>
+                
+                <div class="template-card bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-yellow-100 text-yellow-600 rounded-lg flex items-center justify-center mr-3">
+                            📅
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Meeting Scheduler</h3>
+                            <p class="text-sm text-gray-600">Consultants</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Automatically schedule meetings based on availability, send reminders, and create follow-up tasks.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-emerald-600 font-medium">6 Steps</span>
+                        <button class="text-emerald-600 hover:text-emerald-700 font-medium">Use Template →</button>
+                    </div>
+                </div>
+                
+                <div class="template-card bg-white border border-gray-200 rounded-2xl p-6 hover:shadow-lg reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center mr-3">
+                            💰
+                        </div>
+                        <div>
+                            <h3 class="font-semibold text-gray-900">Invoice Processing</h3>
+                            <p class="text-sm text-gray-600">Finance Teams</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 mb-4">Generate invoices, send payment reminders, process payments, and update accounting records.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm text-emerald-600 font-medium">9 Steps</span>
+                        <button class="text-emerald-600 hover:text-emerald-700 font-medium">Use Template →</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12 reveal">
+                <button class="btn-primary text-white px-8 py-4 rounded-lg font-semibold text-lg">
+                    Browse All Templates
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl font-bold text-gray-900 mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Choose the perfect plan for your agency. All plans include white-label capabilities and our core automation features.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="pricing-card bg-white rounded-2xl p-8 shadow-lg reveal">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Agency Starter</h3>
+                        <div class="text-4xl font-bold text-emerald-600 mb-2">$297<span class="text-lg text-gray-600">/mo</span></div>
+                        <p class="text-gray-600">Perfect for small agencies getting started with automation</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Up to 50 client accounts
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            100+ automation templates
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            25+ integrations
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            White-label branding
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Email support
+                        </li>
+                    </ul>
+                    <button class="w-full bg-emerald-500 text-white py-3 rounded-lg font-semibold hover:bg-emerald-600 transition-colors">
+                        Start Free Trial
+                    </button>
+                </div>
+                
+                <div class="pricing-card bg-white rounded-2xl p-8 shadow-lg border-2 border-emerald-500 reveal">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <span class="bg-emerald-500 text-white px-4 py-1 rounded-full text-sm font-semibold">Most Popular</span>
+                    </div>
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Agency Pro</h3>
+                        <div class="text-4xl font-bold text-emerald-600 mb-2">$997<span class="text-lg text-gray-600">/mo</span></div>
+                        <p class="text-gray-600">For growing agencies with multiple clients and teams</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Up to 500 client accounts
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            All 500+ templates
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            50+ integrations
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Custom domain branding
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            API access
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Priority support
+                        </li>
+                    </ul>
+                    <button class="w-full bg-emerald-500 text-white py-3 rounded-lg font-semibold hover:bg-emerald-600 transition-colors">
+                        Start Free Trial
+                    </button>
+                </div>
+                
+                <div class="pricing-card bg-white rounded-2xl p-8 shadow-lg reveal">
+                    <div class="text-center mb-8">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-2">Enterprise</h3>
+                        <div class="text-4xl font-bold text-emerald-600 mb-2">$2,997<span class="text-lg text-gray-600">/mo</span></div>
+                        <p class="text-gray-600">For large agencies and enterprises with custom needs</p>
+                    </div>
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Unlimited client accounts
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            All features included
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Custom integrations
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Dedicated account manager
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            Custom development
+                        </li>
+                        <li class="flex items-center">
+                            <svg class="w-5 h-5 text-emerald-500 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                            99.9% SLA guarantee
+                        </li>
+                    </ul>
+                    <button class="w-full bg-gray-900 text-white py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors">
+                        Contact Sales
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold text-emerald-500 mb-4">Ezy AI</div>
+                    <p class="text-gray-400 mb-4">
+                        The leading white-label automation platform for agencies. Build, deploy, and manage workflows at scale.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Product</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#features" class="text-gray-400 hover:text-emerald-500 transition-colors">Features</a></li>
+                        <li><a href="#integrations" class="text-gray-400 hover:text-emerald-500 transition-colors">Integrations</a></li>
+                        <li><a href="#templates" class="text-gray-400 hover:text-emerald-500 transition-colors">Templates</a></li>
+                        <li><a href="#pricing" class="text-gray-400 hover:text-emerald-500 transition-colors">Pricing</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Company</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">About</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-lg font-semibold text-white mb-4">Support</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Documentation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">API Reference</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-emerald-500 transition-colors">Status</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center">
+                <p class="text-gray-400">
+                    © 2024 Ezy AI. All rights reserved. Built with ❤️ for agencies worldwide.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+</html>

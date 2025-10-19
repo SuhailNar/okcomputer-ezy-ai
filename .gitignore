@@ -1,0 +1,30 @@
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Node (if you add it later)
+node_modules/
+npm-debug.log*
+yarn.lock
+pnpm-lock.yaml
+
+# Python (if you add it later)
+__pycache__/
+*.pyc
+
+# Env files
+.env
+.env.local
+.env.*.local
+
+# Build artifacts
+dist/
+build/
+.out/
+.next/
+.vercel/
+.netlify/
+tmp/
